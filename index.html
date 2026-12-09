@@ -148,6 +148,82 @@
       text-decoration: underline;
     }
 
+    /* Project Cards */
+    .project-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: 0.2s;
+    }
+    .project-card:hover {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(91,140,255,0.2);
+    }
+    .project-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: #eef2f6;
+    }
+    .project-card p {
+      font-size: 0.9rem;
+      color: #8b9bb4;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .project-card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .project-card .tags span {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      background: rgba(91,140,255,0.1);
+      border: 1px solid rgba(91,140,255,0.15);
+      color: #8aafff;
+    }
+    .project-card a {
+      color: #5b8cff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+    .project-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Screenshots Grid (адаптировано под тёмную тему) */
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .screenshots-grid a {
+      display: block;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: 0.25s ease;
+      background: rgba(255,255,255,0.02);
+      aspect-ratio: 16 / 9;
+    }
+    .screenshots-grid a:hover {
+      transform: scale(1.02);
+      border-color: rgba(91,140,255,0.3);
+      box-shadow: 0 12px 30px -10px rgba(0,0,0,0.7);
+    }
+    .screenshots-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     /* Footer / Bio */
     .bio-footer {
       margin-top: 3rem;
@@ -196,6 +272,10 @@
       .nav-links {
         gap: 1.2rem;
       }
+      .screenshots-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 0.8rem;
+      }
     }
   </style>
 </head>
@@ -204,7 +284,7 @@
 
 <script>
 // ============================================================
-//  MINI ROUTER (сохранён из исходника)
+//  MINI ROUTER
 // ============================================================
 const routes = {
   '/': renderHome,
@@ -228,7 +308,6 @@ function renderRoute() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// intercept clicks on internal links
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a');
   if (!a) return;
@@ -240,7 +319,7 @@ document.addEventListener('click', (e) => {
 });
 
 // ============================================================
-//  PAGE: HOME (Контакты - как на картинке)
+//  PAGE: HOME (Контакты)
 // ============================================================
 function renderHome() {
   document.title = 'Контакты · FlorestOne4185';
@@ -324,7 +403,7 @@ function renderHome() {
       </div>
     </div>
 
-    <!-- Биография (взята из вашего текста) -->
+    <!-- Биография -->
     <div class="bio-footer">
       <p><span class="highlight">Привет, меня зовут Florest.Dev!</span> Я в IT более 3 лет, делаю Python и Java проекты.</p>
       <p>В основном, плагины для Minecraft для себя и своего сервера — <span class="highlight">The FlorestMC</span>, представляю услуги фриланса.</p>
@@ -339,7 +418,7 @@ function renderHome() {
 }
 
 // ============================================================
-//  PAGE: /projects (оставлен без изменений, только стили подтянутся)
+//  PAGE: /projects
 // ============================================================
 function renderProjects() {
   document.title = '/projects · FlorestOne4185';
@@ -356,9 +435,97 @@ function renderProjects() {
     </div>
     <div class="page-header">
       <h1>📦 Проекты</h1>
+      <p>Разработки, плагины и сервисы.</p>
     </div>
-    <div style="color:#8b9bb4; text-align:center; padding: 4rem 0;">
-      <p>Раздел в разработке. Скоро здесь появятся проекты.</p>
+
+    <div class="project-card">
+      <h3>FlorestTelegramPro</h3>
+      <p>Мощный плагин для Minecraft-серверов (Spigot/Paper/Purpur/Folia) с двусторонней интеграцией Telegram-чата. Поддерживает команды из Telegram, мониторинг TPS/RAM, реакции, фото → карты в игре, ачивки, LuckPerms префиксы и PlaceholderAPI.</p>
+      <div class="tags">
+        <span>Minecraft</span><span>Telegram</span><span>Java</span><span>Spigot</span>
+      </div>
+      <a href="https://www.spigotmc.org/resources/floresttelegrampro.127946/" target="_blank">SpigotMC →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>FlorestMC</h3>
+      <p>Minecraft проект.</p>
+      <div class="tags">
+        <span>Minecraft</span><span>Folia</span><span>Java</span><span>Bedrock</span><span>SMP</span>
+      </div>
+      <a href="https://florestmc.fun" target="_blank">Наш веб-сайт →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>FlorestDiscordPro</h3>
+      <p>Профессиональный плагин для бесшовной интеграции Minecraft-сервера с Discord. Синхронизация чата, вебхуки, мониторинг TPS, дистанционная модерация, трекер команд и динамический статус бота.</p>
+      <div class="tags">
+        <span>Minecraft</span><span>Discord</span><span>Java</span><span>OpenSource</span>
+      </div>
+      <a href="https://github.com/florestdev/florestdiscordpro" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>FlorestGPT</h3>
+      <p>AI-ассистент от Florest.Dev. Доступен по адресу gpt.florest.dev.</p>
+      <div class="tags">
+        <span>AI</span><span>GPT</span><span>Web</span>
+      </div>
+      <a href="https://gpt.florest.dev" target="_blank">Перейти →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>RPCMaker (Windows/PC)</h3>
+      <p>Приложение для установки кастомной активности (RPC) в дискорд. Windows и компьютеры через Java.</p>
+      <div class="tags">
+        <span>Discord</span><span>PC</span><span>Java</span>
+      </div>
+      <a href="https://github.com/florestdev/RPCMaker" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>FlorestRollback</h3>
+      <p>Плагин на идеальный роллбек! Лучше CoreProtect по производительности на Folia и других платформах.</p>
+      <div class="tags">
+        <span>Minecraft</span><span>Java</span><span>Folia</span><span>Rollback</span>
+      </div>
+      <a href="https://github.com/FlorestMCServer/FlorestRollback" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>MagnetiteTowers</h3>
+      <p>Плагин на технологию Wi-RS (Wireless RedStone). Позволяет через магнетитовые вышки на определённой частоте раздавать редстоун-сигнал на любые расстояния. Команда: /magnetite give &lt;номер канала&gt; &lt;игрок&gt;.</p>
+      <div class="tags">
+        <span>Minecraft</span><span>Java</span><span>Redstone</span><span>Folia</span>
+      </div>
+      <a href="https://github.com/FlorestMCServer/MagnetiteTowers" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>PassportManager</h3>
+      <p>Управление паспортами в Minecraft. Интеграция с Vault и другими плагинами.</p>
+      <div class="tags">
+        <span>Minecraft</span><span>Java</span><span>Passport</span>
+      </div>
+      <a href="https://github.com/FlorestMCServer/PassportManager" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>Taxes</h3>
+      <p>Плагин на налоги с интеграцией PassportManager и Vault.</p>
+      <div class="tags">
+        <span>Minecraft</span><span>Java</span><span>Economy</span>
+      </div>
+      <a href="https://github.com/FlorestMCServer/Taxes" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <h3>FPVDrones</h3>
+      <p>Плагин на FPV-дроны. Для работы требуются FlorestRollback и Vault. Цена: 2000. Команда: /fpv &lt;игрок&gt;. <em>(Архив)</em></p>
+      <div class="tags">
+        <span>Minecraft</span><span>Java</span><span>Drones</span><span>Archive</span>
+      </div>
+      <a href="https://github.com/FlorestMCServer/FPVDrones" target="_blank">GitHub →</a>
     </div>
   `;
 }
@@ -443,7 +610,7 @@ function escapeHtml(str) {
 }
 
 // ============================================================
-//  PAGE: /rep
+//  PAGE: /rep (Скриншоты — восстановлены)
 // ============================================================
 function renderRep() {
   document.title = '/rep · FlorestOne4185';
@@ -460,15 +627,31 @@ function renderRep() {
     </div>
     <div class="page-header">
       <h1>📸 Скриншоты</h1>
+      <p>Медиа с проектов и серверов.</p>
     </div>
-    <div style="color:#8b9bb4; text-align:center; padding: 4rem 0;">
-      <p>Раздел в разработке. Скоро здесь появятся снимки.</p>
+
+    <div class="screenshots-grid">
+      <a href="https://i.ibb.co/HptCLrmR/1.png" target="_blank" rel="noopener">
+        <img src="https://i.ibb.co/HptCLrmR/1.png" alt="Скриншот 1" loading="lazy">
+      </a>
+      <a href="https://i.ibb.co/dwHG40Lt/2.png" target="_blank" rel="noopener">
+        <img src="https://i.ibb.co/dwHG40Lt/2.png" alt="Скриншот 2" loading="lazy">
+      </a>
+      <a href="https://i.ibb.co/hF1pbc8R/3.jpg" target="_blank" rel="noopener">
+        <img src="https://i.ibb.co/hF1pbc8R/3.jpg" alt="Скриншот 3" loading="lazy">
+      </a>
+      <a href="https://i.ibb.co/m5DfnDDV/4.png" target="_blank" rel="noopener">
+        <img src="https://i.ibb.co/m5DfnDDV/4.png" alt="Скриншот 4" loading="lazy">
+      </a>
+      <a href="https://i.ibb.co/Gfm2n7qw/5.png" target="_blank" rel="noopener">
+        <img src="https://i.ibb.co/Gfm2n7qw/5.png" alt="Скриншот 5" loading="lazy">
+      </a>
     </div>
   `;
 }
 
 // ============================================================
-//  PAGE: /social (дублирует главную для совместимости)
+//  PAGE: /social
 // ============================================================
 function renderSocial() {
   document.title = '/social · FlorestOne4185';
