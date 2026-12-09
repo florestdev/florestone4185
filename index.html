@@ -255,6 +255,30 @@
       font-weight: 500;
     }
 
+    /* GitHub Badges */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+      align-items: center;
+    }
+    .badges-row a {
+      display: inline-flex;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      border-radius: 6px;
+    }
+    .badges-row a:hover {
+      transform: translateY(-2px);
+      opacity: 0.85;
+    }
+    .badges-row img {
+      height: 28px;
+      width: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
     /* Responsive */
     @media (max-width: 700px) {
       .grid-2 {
@@ -340,6 +364,25 @@ function renderHome() {
       <p>Прямые каналы связи, площадки с <strong>кодом и медиа</strong>.</p>
     </div>
 
+        <!-- GitHub Badges -->
+    <div class="badges-row">
+      <a href="https://github.com/florestdev" target="_blank" rel="noopener">
+        <img src="https://badges.strrl.dev/years/florestdev" alt="Years on GitHub">
+      </a>
+      <a href="https://github.com/florestdev?tab=repositories" target="_blank" rel="noopener">
+        <img src="https://badges.strrl.dev/repos/florestdev" alt="Public repositories">
+      </a>
+      <a href="https://github.com/florestdev" target="_blank" rel="noopener">
+        <img src="https://badges.strrl.dev/contributions/all/florestdev" alt="All contributions">
+      </a>
+      <a href="https://github.com/florestdev" target="_blank" rel="noopener">
+        <img src="https://badges.strrl.dev/commits/all/florestdev" alt="Total commits">
+      </a>
+      <a href="https://github.com/florestdev" target="_blank" rel="noopener">
+        <img src="https://badges.strrl.dev/prs/all/florestdev" alt="Total PRs">
+      </a>
+    </div>
+    
     <div class="grid-2">
       <!-- Left Column -->
       <div class="grid-section">
