@@ -45,6 +45,12 @@
     .logo span {
       color: #5b8cff;
     }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
     .nav-links {
       display: flex;
       gap: 2rem;
@@ -58,6 +64,37 @@
       transition: color 0.2s;
     }
     .nav-links a:hover, .nav-links a.active {
+      color: #ffffff;
+    }
+
+    /* Language switcher */
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 40px;
+      padding: 0.25rem;
+    }
+    .lang-switch button {
+      background: transparent;
+      border: none;
+      color: #8b9bb4;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .lang-switch button:hover {
+      color: #ffffff;
+    }
+    .lang-switch button.active {
+      background: rgba(91,140,255,0.18);
       color: #ffffff;
     }
 
@@ -196,7 +233,7 @@
       text-decoration: underline;
     }
 
-    /* Screenshots Grid (адаптировано под тёмную тему) */
+    /* Screenshots Grid */
     .screenshots-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -293,6 +330,10 @@
         align-items: flex-start;
         gap: 1.5rem;
       }
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+      }
       .nav-links {
         gap: 1.2rem;
       }
@@ -307,6 +348,319 @@
 <div class="container" id="app"></div>
 
 <script>
+// ============================================================
+//  I18N — СЛОВАРЬ ПЕРЕВОДОВ
+// ============================================================
+const translations = {
+  ru: {
+    // Навигация
+    nav: {
+      home: 'Биография',
+      projects: 'Проекты',
+      pr: 'Pull Requests',
+      rep: 'Снимки',
+      social: 'Контакты'
+    },
+    // Заголовки документов
+    titles: {
+      home: 'Контакты · FlorestOne4185',
+      projects: '/projects · FlorestOne4185',
+      pr: '/pr · FlorestOne4185',
+      rep: '/rep · FlorestOne4185',
+      social: '/social · FlorestOne4185',
+      notFound: '404 · FlorestOne4185'
+    },
+    // Главная (Контакты)
+    home: {
+      h1: 'Контакты',
+      subtitle: 'Прямые каналы связи, площадки с <strong>кодом и медиа</strong>.',
+      labelDev: 'РАЗРАБОТКА',
+      labelVideo: 'ВИДЕО',
+      labelTelegram: 'TELEGRAM',
+      labelDirect: 'ПРЯМАЯ СВЯЗЬ',
+      telegram: 'Telegram',
+      channel: 'Канал',
+      personal: 'Личный',
+      reviews: 'Отзывы о работе',
+      friends: 'Знакомые / друзья',
+      email: 'hello@florest.dev',
+      copy: 'Копировать',
+      copied: 'Скопировано',
+      write: 'Написать',
+      site: 'Сайт',
+      bio: {
+        p1: '<span class="highlight">Привет, меня зовут Florest.Dev!</span> Я в IT более 3 лет, делаю Python и Java проекты.',
+        p2: 'В основном, плагины для Minecraft для себя и своего сервера — <span class="highlight">The FlorestMC</span>, представляю услуги фриланса.',
+        p3: 'Веду YouTube канал, создаю посты в <span class="highlight">@florestchannel</span> / <span class="highlight">@florestdev_x</span> в Telegram, веду прямые трансляции.',
+        p4: '<span class="highlight">Fullstack разработчик, Java разработчик, веб-разработчик, AI разработчик (FlorestGPT, FlorestAI), Python разработчик, ESP32 engineer. DonationAlerts: https://donationalerts.com/r/florestdev4185 GRAM: UQCvDPkDMgSazMnD0KxUbAEiKNdHe8rQA4gz3AY0VajK590w</span>'
+      }
+    },
+    // Проекты
+    projects: {
+      h1: '📦 Проекты',
+      subtitle: 'Разработки, плагины и сервисы.',
+      cards: [
+        {
+          title: 'FlorestTelegramPro',
+          desc: 'Мощный плагин для Minecraft-серверов (Spigot/Paper/Purpur/Folia) с двусторонней интеграцией Telegram-чата. Поддерживает команды из Telegram, мониторинг TPS/RAM, реакции, фото → карты в игре, ачивки, LuckPerms префиксы и PlaceholderAPI.',
+          tags: ['Minecraft', 'Telegram', 'Java', 'Spigot'],
+          link: 'https://www.spigotmc.org/resources/floresttelegrampro.127946/',
+          linkText: 'SpigotMC →'
+        },
+        {
+          title: 'FlorestMC',
+          desc: 'Minecraft проект.',
+          tags: ['Minecraft', 'Folia', 'Java', 'Bedrock', 'SMP'],
+          link: 'https://florestmc.fun',
+          linkText: 'Наш веб-сайт →'
+        },
+        {
+          title: 'FlorestDiscordPro',
+          desc: 'Профессиональный плагин для бесшовной интеграции Minecraft-сервера с Discord. Синхронизация чата, вебхуки, мониторинг TPS, дистанционная модерация, трекер команд и динамический статус бота.',
+          tags: ['Minecraft', 'Discord', 'Java', 'OpenSource'],
+          link: 'https://github.com/florestdev/florestdiscordpro',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'FlorestGPT',
+          desc: 'AI-ассистент от Florest.Dev. Доступен по адресу gpt.florest.dev.',
+          tags: ['AI', 'GPT', 'Web'],
+          link: 'https://gpt.florest.dev',
+          linkText: 'Перейти →'
+        },
+        {
+          title: 'RPCMaker (Windows/PC)',
+          desc: 'Приложение для установки кастомной активности (RPC) в дискорд. Windows и компьютеры через Java.',
+          tags: ['Discord', 'PC', 'Java'],
+          link: 'https://github.com/florestdev/RPCMaker',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'FlorestRollback',
+          desc: 'Плагин на идеальный роллбек! Лучше CoreProtect по производительности на Folia и других платформах.',
+          tags: ['Minecraft', 'Java', 'Folia', 'Rollback'],
+          link: 'https://github.com/FlorestMCServer/FlorestRollback',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'MagnetiteTowers',
+          desc: 'Плагин на технологию Wi-RS (Wireless RedStone). Позволяет через магнетитовые вышки на определённой частоте раздавать редстоун-сигнал на любые расстояния. Команда: /magnetite give &lt;номер канала&gt; &lt;игрок&gt;.',
+          tags: ['Minecraft', 'Java', 'Redstone', 'Folia'],
+          link: 'https://github.com/FlorestMCServer/MagnetiteTowers',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'PassportManager',
+          desc: 'Управление паспортами в Minecraft. Интеграция с Vault и другими плагинами.',
+          tags: ['Minecraft', 'Java', 'Passport'],
+          link: 'https://github.com/FlorestMCServer/PassportManager',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'Taxes',
+          desc: 'Плагин на налоги с интеграцией PassportManager и Vault.',
+          tags: ['Minecraft', 'Java', 'Economy'],
+          link: 'https://github.com/FlorestMCServer/Taxes',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'FPVDrones',
+          desc: 'Плагин на FPV-дроны. Для работы требуются FlorestRollback и Vault. Цена: 2000. Команда: /fpv &lt;игрок&gt;. <em>(Архив)</em>',
+          tags: ['Minecraft', 'Java', 'Drones', 'Archive'],
+          link: 'https://github.com/FlorestMCServer/FPVDrones',
+          linkText: 'GitHub →'
+        }
+      ]
+    },
+    // Pull Requests
+    pr: {
+      h1: '🔀 Мои Pull Requests',
+      loading: '⏳ Загружаю пул-реквесты с GitHub...',
+      rateLimit: '⚠️ GitHub API rate limit exceeded. Попробуйте позже.',
+      error: '⚠️ Ошибка загрузки: ',
+      empty: 'Пул-реквестов пока нет.',
+      networkError: '⚠️ Не удалось загрузить пул-реквесты. Проверьте подключение.',
+      dateLocale: 'ru-RU'
+    },
+    // Скриншоты
+    rep: {
+      h1: '📸 Скриншоты',
+      subtitle: 'Медиа с проектов и серверов.',
+      alt: 'Скриншот'
+    },
+    // Социальная страница
+    social: {
+      h1: 'Контакты',
+      subtitle: 'Прямые каналы связи, площадки с <strong>кодом и медиа</strong>.',
+      text: 'Все контакты доступны на <a href="/" style="color:#5b8cff;">главной странице</a>.'
+    },
+    // 404
+    notFound: {
+      h1: '404',
+      subtitle: 'Страница не найдена.'
+    }
+  },
+
+  en: {
+    nav: {
+      home: 'Biography',
+      projects: 'Projects',
+      pr: 'Pull Requests',
+      rep: 'Screenshots',
+      social: 'Contacts'
+    },
+    titles: {
+      home: 'Contacts · FlorestOne4185',
+      projects: '/projects · FlorestOne4185',
+      pr: '/pr · FlorestOne4185',
+      rep: '/rep · FlorestOne4185',
+      social: '/social · FlorestOne4185',
+      notFound: '404 · FlorestOne4185'
+    },
+    home: {
+      h1: 'Contacts',
+      subtitle: 'Direct communication channels, platforms with <strong>code and media</strong>.',
+      labelDev: 'DEVELOPMENT',
+      labelVideo: 'VIDEO',
+      labelTelegram: 'TELEGRAM',
+      labelDirect: 'DIRECT CONTACT',
+      telegram: 'Telegram',
+      channel: 'Channel',
+      personal: 'Personal',
+      reviews: 'Work reviews',
+      friends: 'Friends / acquaintances',
+      email: 'hello@florest.dev',
+      copy: 'Copy',
+      copied: 'Copied',
+      write: 'Write',
+      site: 'Website',
+      bio: {
+        p1: '<span class="highlight">Hi, my name is Florest.Dev!</span> I have been in IT for over 3 years, building Python and Java projects.',
+        p2: 'Mostly Minecraft plugins for myself and my server — <span class="highlight">The FlorestMC</span>, and I offer freelance services.',
+        p3: 'I run a YouTube channel, create posts in <span class="highlight">@florestchannel</span> / <span class="highlight">@florestdev_x</span> on Telegram, and stream live.',
+        p4: '<span class="highlight">Fullstack developer, Java developer, web developer, AI developer (FlorestGPT, FlorestAI), Python developer, ESP32 engineer. DonationAlerts: https://donationalerts.com/r/florestdev4185 GRAM: UQCvDPkDMgSazMnD0KxUbAEiKNdHe8rQA4gz3AY0VajK590w</span>'
+      }
+    },
+    projects: {
+      h1: '📦 Projects',
+      subtitle: 'Developments, plugins and services.',
+      cards: [
+        {
+          title: 'FlorestTelegramPro',
+          desc: 'Powerful plugin for Minecraft servers (Spigot/Paper/Purpur/Folia) with two-way Telegram chat integration. Supports Telegram commands, TPS/RAM monitoring, reactions, photos → in-game maps, achievements, LuckPerms prefixes and PlaceholderAPI.',
+          tags: ['Minecraft', 'Telegram', 'Java', 'Spigot'],
+          link: 'https://www.spigotmc.org/resources/floresttelegrampro.127946/',
+          linkText: 'SpigotMC →'
+        },
+        {
+          title: 'FlorestMC',
+          desc: 'Minecraft project.',
+          tags: ['Minecraft', 'Folia', 'Java', 'Bedrock', 'SMP'],
+          link: 'https://florestmc.fun',
+          linkText: 'Our website →'
+        },
+        {
+          title: 'FlorestDiscordPro',
+          desc: 'Professional plugin for seamless Minecraft server integration with Discord. Chat sync, webhooks, TPS monitoring, remote moderation, command tracker and dynamic bot status.',
+          tags: ['Minecraft', 'Discord', 'Java', 'OpenSource'],
+          link: 'https://github.com/florestdev/florestdiscordpro',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'FlorestGPT',
+          desc: 'AI assistant by Florest.Dev. Available at gpt.florest.dev.',
+          tags: ['AI', 'GPT', 'Web'],
+          link: 'https://gpt.florest.dev',
+          linkText: 'Open →'
+        },
+        {
+          title: 'RPCMaker (Windows/PC)',
+          desc: 'Application for setting custom Discord Rich Presence (RPC). Windows and PC via Java.',
+          tags: ['Discord', 'PC', 'Java'],
+          link: 'https://github.com/florestdev/RPCMaker',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'FlorestRollback',
+          desc: 'Plugin for perfect rollback! Better than CoreProtect in performance on Folia and other platforms.',
+          tags: ['Minecraft', 'Java', 'Folia', 'Rollback'],
+          link: 'https://github.com/FlorestMCServer/FlorestRollback',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'MagnetiteTowers',
+          desc: 'Plugin for Wi-RS (Wireless RedStone) technology. Allows magnetite towers on a specific frequency to broadcast redstone signal over any distance. Command: /magnetite give &lt;channel&gt; &lt;player&gt;.',
+          tags: ['Minecraft', 'Java', 'Redstone', 'Folia'],
+          link: 'https://github.com/FlorestMCServer/MagnetiteTowers',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'PassportManager',
+          desc: 'Passport management in Minecraft. Integration with Vault and other plugins.',
+          tags: ['Minecraft', 'Java', 'Passport'],
+          link: 'https://github.com/FlorestMCServer/PassportManager',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'Taxes',
+          desc: 'Tax plugin with PassportManager and Vault integration.',
+          tags: ['Minecraft', 'Java', 'Economy'],
+          link: 'https://github.com/FlorestMCServer/Taxes',
+          linkText: 'GitHub →'
+        },
+        {
+          title: 'FPVDrones',
+          desc: 'FPV drone plugin. Requires FlorestRollback and Vault. Price: 2000. Command: /fpv &lt;player&gt;. <em>(Archive)</em>',
+          tags: ['Minecraft', 'Java', 'Drones', 'Archive'],
+          link: 'https://github.com/FlorestMCServer/FPVDrones',
+          linkText: 'GitHub →'
+        }
+      ]
+    },
+    pr: {
+      h1: '🔀 My Pull Requests',
+      loading: '⏳ Loading pull requests from GitHub...',
+      rateLimit: '⚠️ GitHub API rate limit exceeded. Try again later.',
+      error: '⚠️ Loading error: ',
+      empty: 'No pull requests yet.',
+      networkError: '⚠️ Failed to load pull requests. Check your connection.',
+      dateLocale: 'en-US'
+    },
+    rep: {
+      h1: '📸 Screenshots',
+      subtitle: 'Media from projects and servers.',
+      alt: 'Screenshot'
+    },
+    social: {
+      h1: 'Contacts',
+      subtitle: 'Direct communication channels, platforms with <strong>code and media</strong>.',
+      text: 'All contacts are available on the <a href="/" style="color:#5b8cff;">main page</a>.'
+    },
+    notFound: {
+      h1: '404',
+      subtitle: 'Page not found.'
+    }
+  }
+};
+
+// ============================================================
+//  ТЕКУЩИЙ ЯЗЫК
+// ============================================================
+let currentLang = localStorage.getItem('florest_lang') || 'ru';
+if (!translations[currentLang]) currentLang = 'ru';
+
+function t() {
+  return translations[currentLang];
+}
+
+function setLang(lang) {
+  if (!translations[lang]) return;
+  currentLang = lang;
+  localStorage.setItem('florest_lang', lang);
+  document.documentElement.lang = lang;
+  renderRoute();
+}
+
 // ============================================================
 //  MINI ROUTER
 // ============================================================
@@ -343,28 +697,48 @@ document.addEventListener('click', (e) => {
 });
 
 // ============================================================
-//  PAGE: HOME (Контакты)
+//  ОБЩИЙ КОМПОНЕНТ НАВИГАЦИИ
 // ============================================================
-function renderHome() {
-  document.title = 'Контакты · FlorestOne4185';
-  document.getElementById('app').innerHTML = `
+function navHtml(active) {
+  const tr = t();
+  const langBtn = (code, label) =>
+    `<button class="${currentLang === code ? 'active' : ''}" onclick="setLang('${code}')">${label}</button>`;
+
+  return `
     <div class="top-nav">
       <div class="logo">Florest<span>One4185</span></div>
-      <div class="nav-links">
-        <a href="/">Биография</a>
-        <a href="/projects">Проекты</a>
-        <a href="/pr">Pull Requests</a>
-        <a href="/rep">Снимки</a>
-        <a href="/social" class="active">Контакты</a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="/" class="${active === 'home' ? 'active' : ''}">${tr.nav.home}</a>
+          <a href="/projects" class="${active === 'projects' ? 'active' : ''}">${tr.nav.projects}</a>
+          <a href="/pr" class="${active === 'pr' ? 'active' : ''}">${tr.nav.pr}</a>
+          <a href="/rep" class="${active === 'rep' ? 'active' : ''}">${tr.nav.rep}</a>
+          <a href="/social" class="${active === 'social' ? 'active' : ''}">${tr.nav.social}</a>
+        </div>
+        <div class="lang-switch">
+          ${langBtn('ru', 'RU')}
+          ${langBtn('en', 'EN')}
+        </div>
       </div>
     </div>
+  `;
+}
+
+// ============================================================
+//  PAGE: HOME (Контакты / Contacts)
+// ============================================================
+function renderHome() {
+  const tr = t();
+  document.title = tr.titles.home;
+  document.getElementById('app').innerHTML = `
+    ${navHtml('home')}
 
     <div class="page-header">
-      <h1>Контакты</h1>
-      <p>Прямые каналы связи, площадки с <strong>кодом и медиа</strong>.</p>
+      <h1>${tr.home.h1}</h1>
+      <p>${tr.home.subtitle}</p>
     </div>
 
-        <!-- GitHub Badges -->
+    <!-- GitHub Badges -->
     <div class="badges-row">
       <a href="https://github.com/florestdev" target="_blank" rel="noopener">
         <img src="https://badges.strrl.dev/years/florestdev" alt="Years on GitHub">
@@ -382,11 +756,11 @@ function renderHome() {
         <img src="https://badges.strrl.dev/prs/all/florestdev" alt="Total PRs">
       </a>
     </div>
-    
+
     <div class="grid-2">
       <!-- Left Column -->
       <div class="grid-section">
-        <div class="section-label">РАЗРАБОТКА</div>
+        <div class="section-label">${tr.home.labelDev}</div>
         <a href="https://github.com/florestdev" target="_blank" class="link-row">
           <span class="label">GitHub</span>
           <span class="value">florestdev <span>↗</span></span>
@@ -396,7 +770,7 @@ function renderHome() {
           <span class="value">florestdev <span>↗</span></span>
         </a>
 
-        <div class="section-label" style="margin-top: 2rem;">ВИДЕО</div>
+        <div class="section-label" style="margin-top: 2rem;">${tr.home.labelVideo}</div>
         <a href="https://youtube.com/@florestone4185_tg" target="_blank" class="link-row">
           <span class="label">YouTube</span>
           <span class="value">@florestone4185_tg <span>↗</span></span>
@@ -409,38 +783,38 @@ function renderHome() {
 
       <!-- Right Column -->
       <div class="grid-section">
-        <div class="section-label">TELEGRAM</div>
+        <div class="section-label">${tr.home.labelTelegram}</div>
         <a href="https://t.me/florestdevelopment" target="_blank" class="link-row">
-          <span class="label">Telegram</span>
+          <span class="label">${tr.home.telegram}</span>
           <span class="value">@florestdevelopment <span>↗</span></span>
         </a>
         <a href="https://t.me/florestchannel" target="_blank" class="link-row">
-          <span class="label">Канал</span>
+          <span class="label">${tr.home.channel}</span>
           <span class="value">@florestchannel <span>↗</span></span>
         </a>
         <a href="https://t.me/florestdev_x" target="_blank" class="link-row">
-          <span class="label">Личный</span>
+          <span class="label">${tr.home.personal}</span>
           <span class="value">florestdev_x <span>↗</span></span>
         </a>
         <a href="https://t.me/florest_otzyvi" target="_blank" class="link-row">
-          <span class="label">Отзывы о работе</span>
+          <span class="label">${tr.home.reviews}</span>
           <span class="value">@florest_otzyvi <span>↗</span></span>
         </a>
         <a href="https://t.me/bfs_fl" target="_blank" class="link-row">
-          <span class="label">Знакомые / друзья</span>
+          <span class="label">${tr.home.friends}</span>
           <span class="value">@bfs_fl <span>↗</span></span>
         </a>
 
-        <div class="section-label" style="margin-top: 2rem;">ПРЯМАЯ СВЯЗЬ</div>
+        <div class="section-label" style="margin-top: 2rem;">${tr.home.labelDirect}</div>
         <div class="link-row">
-          <span class="label">hello@florest.dev</span>
+          <span class="label">${tr.home.email}</span>
           <span class="actions">
-            <a href="#" onclick="navigator.clipboard.writeText('hello@florest.dev'); this.innerText='Скопировано'; setTimeout(()=>this.innerText='Копировать', 2000); return false;">Копировать</a>
-            <a href="mailto:hello@florest.dev">Написать</a>
+            <a href="#" onclick="copyEmail(this); return false;">${tr.home.copy}</a>
+            <a href="mailto:hello@florest.dev">${tr.home.write}</a>
           </span>
         </div>
         <a href="https://florest.dev" target="_blank" class="link-row">
-          <span class="label">Сайт</span>
+          <span class="label">${tr.home.site}</span>
           <span class="value">florest.dev <span>↗</span></span>
         </a>
       </div>
@@ -448,14 +822,11 @@ function renderHome() {
 
     <!-- Биография -->
     <div class="bio-footer">
-      <p><span class="highlight">Привет, меня зовут Florest.Dev!</span> Я в IT более 3 лет, делаю Python и Java проекты.</p>
-      <p>В основном, плагины для Minecraft для себя и своего сервера — <span class="highlight">The FlorestMC</span>, представляю услуги фриланса.</p>
-      <p>Веду YouTube канал, создаю посты в <span class="highlight">@florestchannel</span> / <span class="highlight">@florestdev_x</span> в Telegram, веду прямые трансляции.</p>
-      <p><span class="highlight">Fullstack разработчик, Java разработчик, веб-разработчик, AI разработчик (FlorestGPT, FlorestAI), Python разработчик, ESP32 engineer. 
-DonationAlerts: https://donationalerts.com/r/florestdev4185
+      <p>${tr.home.bio.p1}</p>
+      <p>${tr.home.bio.p2}</p>
+      <p>${tr.home.bio.p3}</p>
+      <p>${tr.home.bio.p4}</p>
 
-GRAM: UQCvDPkDMgSazMnD0KxUbAEiKNdHe8rQA4gz3AY0VajK590w</span></p>
-      
       <div class="skills">
         <span>Maven</span><span>Gradle KTS</span><span>Java</span><span>pyTelegramBotAPI</span><span>yt_dlp</span><span>pytubefix</span><span>aiogram</span><span>aiohttp</span><span>arduino_cli</span><span>esptools</span><span>ESP32</span>
       </div>
@@ -463,116 +834,38 @@ GRAM: UQCvDPkDMgSazMnD0KxUbAEiKNdHe8rQA4gz3AY0VajK590w</span></p>
   `;
 }
 
+function copyEmail(el) {
+  navigator.clipboard.writeText('hello@florest.dev');
+  const original = el.innerText;
+  el.innerText = t().home.copied;
+  setTimeout(() => { el.innerText = original; }, 2000);
+}
+
 // ============================================================
 //  PAGE: /projects
 // ============================================================
 function renderProjects() {
-  document.title = '/projects · FlorestOne4185';
+  const tr = t();
+  document.title = tr.titles.projects;
+
+  const cardsHtml = tr.projects.cards.map(card => `
+    <div class="project-card">
+      <h3>${card.title}</h3>
+      <p>${card.desc}</p>
+      <div class="tags">
+        ${card.tags.map(tag => `<span>${tag}</span>`).join('')}
+      </div>
+      <a href="${card.link}" target="_blank">${card.linkText}</a>
+    </div>
+  `).join('');
+
   document.getElementById('app').innerHTML = `
-    <div class="top-nav">
-      <div class="logo">Florest<span>One4185</span></div>
-      <div class="nav-links">
-        <a href="/">Биография</a>
-        <a href="/projects" class="active">Проекты</a>
-        <a href="/pr">Pull Requests</a>
-        <a href="/rep">Снимки</a>
-        <a href="/social">Контакты</a>
-      </div>
-    </div>
+    ${navHtml('projects')}
     <div class="page-header">
-      <h1>📦 Проекты</h1>
-      <p>Разработки, плагины и сервисы.</p>
+      <h1>${tr.projects.h1}</h1>
+      <p>${tr.projects.subtitle}</p>
     </div>
-
-    <div class="project-card">
-      <h3>FlorestTelegramPro</h3>
-      <p>Мощный плагин для Minecraft-серверов (Spigot/Paper/Purpur/Folia) с двусторонней интеграцией Telegram-чата. Поддерживает команды из Telegram, мониторинг TPS/RAM, реакции, фото → карты в игре, ачивки, LuckPerms префиксы и PlaceholderAPI.</p>
-      <div class="tags">
-        <span>Minecraft</span><span>Telegram</span><span>Java</span><span>Spigot</span>
-      </div>
-      <a href="https://www.spigotmc.org/resources/floresttelegrampro.127946/" target="_blank">SpigotMC →</a>
-    </div>
-
-    <div class="project-card">
-      <h3>FlorestMC</h3>
-      <p>Minecraft проект.</p>
-      <div class="tags">
-        <span>Minecraft</span><span>Folia</span><span>Java</span><span>Bedrock</span><span>SMP</span>
-      </div>
-      <a href="https://florestmc.fun" target="_blank">Наш веб-сайт →</a>
-    </div>
-
-    <div class="project-card">
-      <h3>FlorestDiscordPro</h3>
-      <p>Профессиональный плагин для бесшовной интеграции Minecraft-сервера с Discord. Синхронизация чата, вебхуки, мониторинг TPS, дистанционная модерация, трекер команд и динамический статус бота.</p>
-      <div class="tags">
-        <span>Minecraft</span><span>Discord</span><span>Java</span><span>OpenSource</span>
-      </div>
-      <a href="https://github.com/florestdev/florestdiscordpro" target="_blank">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <h3>FlorestGPT</h3>
-      <p>AI-ассистент от Florest.Dev. Доступен по адресу gpt.florest.dev.</p>
-      <div class="tags">
-        <span>AI</span><span>GPT</span><span>Web</span>
-      </div>
-      <a href="https://gpt.florest.dev" target="_blank">Перейти →</a>
-    </div>
-
-    <div class="project-card">
-      <h3>RPCMaker (Windows/PC)</h3>
-      <p>Приложение для установки кастомной активности (RPC) в дискорд. Windows и компьютеры через Java.</p>
-      <div class="tags">
-        <span>Discord</span><span>PC</span><span>Java</span>
-      </div>
-      <a href="https://github.com/florestdev/RPCMaker" target="_blank">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <h3>FlorestRollback</h3>
-      <p>Плагин на идеальный роллбек! Лучше CoreProtect по производительности на Folia и других платформах.</p>
-      <div class="tags">
-        <span>Minecraft</span><span>Java</span><span>Folia</span><span>Rollback</span>
-      </div>
-      <a href="https://github.com/FlorestMCServer/FlorestRollback" target="_blank">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <h3>MagnetiteTowers</h3>
-      <p>Плагин на технологию Wi-RS (Wireless RedStone). Позволяет через магнетитовые вышки на определённой частоте раздавать редстоун-сигнал на любые расстояния. Команда: /magnetite give &lt;номер канала&gt; &lt;игрок&gt;.</p>
-      <div class="tags">
-        <span>Minecraft</span><span>Java</span><span>Redstone</span><span>Folia</span>
-      </div>
-      <a href="https://github.com/FlorestMCServer/MagnetiteTowers" target="_blank">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <h3>PassportManager</h3>
-      <p>Управление паспортами в Minecraft. Интеграция с Vault и другими плагинами.</p>
-      <div class="tags">
-        <span>Minecraft</span><span>Java</span><span>Passport</span>
-      </div>
-      <a href="https://github.com/FlorestMCServer/PassportManager" target="_blank">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <h3>Taxes</h3>
-      <p>Плагин на налоги с интеграцией PassportManager и Vault.</p>
-      <div class="tags">
-        <span>Minecraft</span><span>Java</span><span>Economy</span>
-      </div>
-      <a href="https://github.com/FlorestMCServer/Taxes" target="_blank">GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <h3>FPVDrones</h3>
-      <p>Плагин на FPV-дроны. Для работы требуются FlorestRollback и Vault. Цена: 2000. Команда: /fpv &lt;игрок&gt;. <em>(Архив)</em></p>
-      <div class="tags">
-        <span>Minecraft</span><span>Java</span><span>Drones</span><span>Archive</span>
-      </div>
-      <a href="https://github.com/FlorestMCServer/FPVDrones" target="_blank">GitHub →</a>
-    </div>
+    ${cardsHtml}
   `;
 }
 
@@ -580,23 +873,15 @@ function renderProjects() {
 //  PAGE: /pr
 // ============================================================
 function renderPR() {
-  document.title = '/pr · FlorestOne4185';
+  const tr = t();
+  document.title = tr.titles.pr;
   document.getElementById('app').innerHTML = `
-    <div class="top-nav">
-      <div class="logo">Florest<span>One4185</span></div>
-      <div class="nav-links">
-        <a href="/">Биография</a>
-        <a href="/projects">Проекты</a>
-        <a href="/pr" class="active">Pull Requests</a>
-        <a href="/rep">Снимки</a>
-        <a href="/social">Контакты</a>
-      </div>
-    </div>
+    ${navHtml('pr')}
     <div class="page-header">
-      <h1>🔀 Мои Pull Requests</h1>
+      <h1>${tr.pr.h1}</h1>
     </div>
     <div id="pr-container">
-      <div style="color:#8b9bb4; padding: 2rem 0;">⏳ Загружаю пул-реквесты с GitHub...</div>
+      <div style="color:#8b9bb4; padding: 2rem 0;">${tr.pr.loading}</div>
     </div>
   `;
   fetchPullRequests();
@@ -605,6 +890,7 @@ function renderPR() {
 async function fetchPullRequests() {
   const container = document.getElementById('pr-container');
   if (!container) return;
+  const tr = t();
 
   const query = encodeURIComponent('is:pr author:florestdev');
   const url = `https://api.github.com/search/issues?q=${query}&sort=created&order=desc&per_page=20`;
@@ -616,9 +902,9 @@ async function fetchPullRequests() {
 
     if (!res.ok) {
       if (res.status === 403) {
-        container.innerHTML = '<div style="color:#ff8a8a; padding: 2rem 0;">⚠️ GitHub API rate limit exceeded. Попробуйте позже.</div>';
+        container.innerHTML = `<div style="color:#ff8a8a; padding: 2rem 0;">${tr.pr.rateLimit}</div>`;
       } else {
-        container.innerHTML = `<div style="color:#ff8a8a; padding: 2rem 0;">⚠️ Ошибка загрузки: ${res.status}</div>`;
+        container.innerHTML = `<div style="color:#ff8a8a; padding: 2rem 0;">${tr.pr.error}${res.status}</div>`;
       }
       return;
     }
@@ -626,7 +912,7 @@ async function fetchPullRequests() {
     const data = await res.json();
 
     if (!data.items || data.items.length === 0) {
-      container.innerHTML = '<div style="color:#8b9bb4; padding: 2rem 0;">Пул-реквестов пока нет.</div>';
+      container.innerHTML = `<div style="color:#8b9bb4; padding: 2rem 0;">${tr.pr.empty}</div>`;
       return;
     }
 
@@ -639,14 +925,14 @@ async function fetchPullRequests() {
           <a href="${pr.html_url}" target="_blank" rel="noopener" style="color:#5b8cff; text-decoration:none; font-weight:500;">
             ${stateIcon} #${pr.number} — ${escapeHtml(pr.title)}
           </a>
-          <div style="font-size:0.8rem; color:#5a6a80; margin-top:0.3rem;">${escapeHtml(repoName)} · ${new Date(pr.created_at).toLocaleDateString('ru-RU')}</div>
+          <div style="font-size:0.8rem; color:#5a6a80; margin-top:0.3rem;">${escapeHtml(repoName)} · ${new Date(pr.created_at).toLocaleDateString(tr.pr.dateLocale)}</div>
         </div>
       `;
     }).join('');
 
     container.innerHTML = `<div>${items}</div>`;
   } catch (err) {
-    container.innerHTML = '<div style="color:#ff8a8a; padding: 2rem 0;">⚠️ Не удалось загрузить пул-реквесты. Проверьте подключение.</div>';
+    container.innerHTML = `<div style="color:#ff8a8a; padding: 2rem 0;">${tr.pr.networkError}</div>`;
   }
 }
 
@@ -656,41 +942,34 @@ function escapeHtml(str) {
 }
 
 // ============================================================
-//  PAGE: /rep (Скриншоты — восстановлены)
+//  PAGE: /rep
 // ============================================================
 function renderRep() {
-  document.title = '/rep · FlorestOne4185';
+  const tr = t();
+  document.title = tr.titles.rep;
+  const alt = tr.rep.alt;
   document.getElementById('app').innerHTML = `
-    <div class="top-nav">
-      <div class="logo">Florest<span>One4185</span></div>
-      <div class="nav-links">
-        <a href="/">Биография</a>
-        <a href="/projects">Проекты</a>
-        <a href="/pr">Pull Requests</a>
-        <a href="/rep" class="active">Снимки</a>
-        <a href="/social">Контакты</a>
-      </div>
-    </div>
+    ${navHtml('rep')}
     <div class="page-header">
-      <h1>📸 Скриншоты</h1>
-      <p>Медиа с проектов и серверов.</p>
+      <h1>${tr.rep.h1}</h1>
+      <p>${tr.rep.subtitle}</p>
     </div>
 
     <div class="screenshots-grid">
       <a href="https://i.ibb.co/HptCLrmR/1.png" target="_blank" rel="noopener">
-        <img src="https://i.ibb.co/HptCLrmR/1.png" alt="Скриншот 1" loading="lazy">
+        <img src="https://i.ibb.co/HptCLrmR/1.png" alt="${alt} 1" loading="lazy">
       </a>
       <a href="https://i.ibb.co/dwHG40Lt/2.png" target="_blank" rel="noopener">
-        <img src="https://i.ibb.co/dwHG40Lt/2.png" alt="Скриншот 2" loading="lazy">
+        <img src="https://i.ibb.co/dwHG40Lt/2.png" alt="${alt} 2" loading="lazy">
       </a>
       <a href="https://i.ibb.co/hF1pbc8R/3.jpg" target="_blank" rel="noopener">
-        <img src="https://i.ibb.co/hF1pbc8R/3.jpg" alt="Скриншот 3" loading="lazy">
+        <img src="https://i.ibb.co/hF1pbc8R/3.jpg" alt="${alt} 3" loading="lazy">
       </a>
       <a href="https://i.ibb.co/m5DfnDDV/4.png" target="_blank" rel="noopener">
-        <img src="https://i.ibb.co/m5DfnDDV/4.png" alt="Скриншот 4" loading="lazy">
+        <img src="https://i.ibb.co/m5DfnDDV/4.png" alt="${alt} 4" loading="lazy">
       </a>
       <a href="https://i.ibb.co/Gfm2n7qw/5.png" target="_blank" rel="noopener">
-        <img src="https://i.ibb.co/Gfm2n7qw/5.png" alt="Скриншот 5" loading="lazy">
+        <img src="https://i.ibb.co/Gfm2n7qw/5.png" alt="${alt} 5" loading="lazy">
       </a>
     </div>
   `;
@@ -700,24 +979,16 @@ function renderRep() {
 //  PAGE: /social
 // ============================================================
 function renderSocial() {
-  document.title = '/social · FlorestOne4185';
+  const tr = t();
+  document.title = tr.titles.social;
   document.getElementById('app').innerHTML = `
-    <div class="top-nav">
-      <div class="logo">Florest<span>One4185</span></div>
-      <div class="nav-links">
-        <a href="/">Биография</a>
-        <a href="/projects">Проекты</a>
-        <a href="/pr">Pull Requests</a>
-        <a href="/rep">Снимки</a>
-        <a href="/social" class="active">Контакты</a>
-      </div>
-    </div>
+    ${navHtml('social')}
     <div class="page-header">
-      <h1>Контакты</h1>
-      <p>Прямые каналы связи, площадки с <strong>кодом и медиа</strong>.</p>
+      <h1>${tr.social.h1}</h1>
+      <p>${tr.social.subtitle}</p>
     </div>
     <div style="color:#8b9bb4; text-align:center; padding: 2rem 0;">
-      <p>Все контакты доступны на <a href="/" style="color:#5b8cff;">главной странице</a>.</p>
+      <p>${tr.social.text}</p>
     </div>
   `;
 }
@@ -726,21 +997,13 @@ function renderSocial() {
 //  PAGE: 404
 // ============================================================
 function renderNotFound() {
-  document.title = '404 · FlorestOne4185';
+  const tr = t();
+  document.title = tr.titles.notFound;
   document.getElementById('app').innerHTML = `
-    <div class="top-nav">
-      <div class="logo">Florest<span>One4185</span></div>
-      <div class="nav-links">
-        <a href="/">Биография</a>
-        <a href="/projects">Проекты</a>
-        <a href="/pr">Pull Requests</a>
-        <a href="/rep">Снимки</a>
-        <a href="/social">Контакты</a>
-      </div>
-    </div>
+    ${navHtml('')}
     <div class="page-header" style="margin-top: 4rem;">
-      <h1>404</h1>
-      <p>Страница не найдена.</p>
+      <h1>${tr.notFound.h1}</h1>
+      <p>${tr.notFound.subtitle}</p>
     </div>
   `;
 }
@@ -748,6 +1011,7 @@ function renderNotFound() {
 // ============================================================
 //  BOOT
 // ============================================================
+document.documentElement.lang = currentLang;
 renderRoute();
 </script>
 </body>
